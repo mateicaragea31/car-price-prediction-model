@@ -3,9 +3,9 @@ import pandas as pd
 from sklearn.preprocessing import MultiLabelBinarizer
 
 # citire date
-with open('train.json', 'r', encoding='utf-8') as f:
+with open('date/train.json', 'r', encoding='utf-8') as f:
     train_data = json.load(f)
-with open('test.json', 'r', encoding='utf-8') as f:
+with open('date/test.json', 'r', encoding='utf-8') as f:
     test_data = json.load(f)
 
 
@@ -48,8 +48,8 @@ test_df = pd.concat([test_df, test_addons_df], axis=1)
 X, test_df = X.align(test_df, join='left', axis=1, fill_value=0)
 
 # Salvare date preprocesate
-X.to_csv('X_train_preprocessed.csv', index=False)
-test_df.to_csv('X_test_preprocessed.csv', index=False)
-y.to_csv('y_train.csv', index=False)
+X.to_csv('date_preprocesate/X_train_preprocessed.csv', index=False)
+test_df.to_csv('date_preprocesate/X_test_preprocessed.csv', index=False)
+y.to_csv('date_preprocesate/y_train.csv', index=False)
 
 print('Preprocesare finalizată!')

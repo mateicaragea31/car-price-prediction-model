@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Citire date din JSON
-with open('train.json', 'r', encoding='utf-8') as f:
+with open('date/train.json', 'r', encoding='utf-8') as f:
     train_data = json.load(f)
 
 train_df = pd.DataFrame(train_data)

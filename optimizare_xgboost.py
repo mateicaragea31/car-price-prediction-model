@@ -4,8 +4,8 @@ from sklearn.metrics import mean_absolute_error
 from xgboost import XGBRegressor
 
 # Încarcă datele preprocesate
-X = pd.read_csv('X_train_preprocessed.csv')
-y = pd.read_csv('y_train.csv').values.ravel()
+X = pd.read_csv('date_preprocesate/X_train_preprocessed.csv')
+y = pd.read_csv('date_preprocesate/y_train.csv').values.ravel()
 
 # Împarte datele pentru validare
 X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)

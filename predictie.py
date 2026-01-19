@@ -4,9 +4,9 @@ import numpy as np
 import json
 
 # Încarcă datele preprocesate
-X = pd.read_csv('X_train_preprocessed.csv')
-y = pd.read_csv('y_train.csv').values.ravel()
-X_test = pd.read_csv('X_test_preprocessed.csv')
+X = pd.read_csv('date_preprocesate/X_train_preprocessed.csv')
+y = pd.read_csv('date_preprocesate/y_train.csv').values.ravel()
+X_test = pd.read_csv('date_preprocesate/X_test_preprocessed.csv')
 
 # Hiperparametrii optimizați
 best_params = {
@@ -27,16 +27,14 @@ model.fit(X, y)
 # Predicții pe test
 preds = model.predict(X_test)
 
-# Încarcă test.json original
-with open('test.json', 'r', encoding='utf-8') as f:
+with open('date/test.json', 'r', encoding='utf-8') as f:
     test_data = json.load(f)
 
 # Completează câmpul 'pret' cu predicția rotunjită la 2 zecimale
 for i, pred in enumerate(preds):
     test_data[i]['pret'] = round(float(pred), 2)
 
-# Salvează rezultatul în test_completat.json
-with open('test_completat.json', 'w', encoding='utf-8') as f:
+with open('date/test_completat.json', 'w', encoding='utf-8') as f:
     json.dump(test_data, f, ensure_ascii=False, indent=2)
 
 print('Predicțiile finale au fost completate în test_completat.json (rotunjite la 2 zecimale)')
