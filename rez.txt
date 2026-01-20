@@ -1,0 +1,8 @@
+R2 Random Forest: 0.9470
+R2 XGBoost: 0.9553
+R2 Gradient Boosting: 0.9344
+Cel mai bun model pe validare: XGBoost (R2=0.9553)
+
+Best params: {'colsample_bytree': 0.8, 'learning_rate': 0.1, 'max_depth': 6, 'n_estimators': 200, 'subsample': 0.8}
+Best R2 (cv): 0.9546
+R2 pe setul de validare cu model optimizat: 0.9580

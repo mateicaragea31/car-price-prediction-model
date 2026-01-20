@@ -4,11 +4,9 @@ from sklearn.svm import SVR
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score
 
-# Încarcă datele preprocesate
 X = pd.read_csv('date_preprocesate/X_train_preprocessed.csv')
 y = pd.read_csv('date_preprocesate/y_train.csv').values.ravel()
 
-# Împarte datele pentru validare
 X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
 
 results = {}
@@ -22,7 +20,6 @@ results['RandomForest'] = r2_rf
 print(f'R2 Random Forest: {r2_rf:.4f}')
 
 # XGBoost
-
 from xgboost import XGBRegressor
 xgb = XGBRegressor(n_estimators=100, random_state=42, n_jobs=-1, verbosity=0)
 xgb.fit(X_train, y_train)

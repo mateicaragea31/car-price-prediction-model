@@ -3,14 +3,11 @@ from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.metrics import r2_score
 from xgboost import XGBRegressor
 
-# Încarcă datele preprocesate
 X = pd.read_csv('date_preprocesate/X_train_preprocessed.csv')
 y = pd.read_csv('date_preprocesate/y_train.csv').values.ravel()
 
-# Împarte datele pentru validare
 X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
 
-# Set de hiperparametri pentru grid search
 param_grid = {
     'n_estimators': [100, 200],
     'max_depth': [3, 6, 10],
@@ -26,7 +23,6 @@ gs.fit(X_train, y_train)
 print(f'Best params: {gs.best_params_}')
 print(f'Best R2 (cv): {gs.best_score_:.4f}')
 
-# Evaluează pe setul de validare
 val_preds = gs.predict(X_val)
 r2_val = r2_score(y_val, val_preds)
 print(f'R2 pe setul de validare cu model optimizat: {r2_val:.4f}')
