@@ -12,7 +12,7 @@ X_test = pd.read_csv('date_preprocesate/X_test_preprocessed.csv')
 best_params = {
     'colsample_bytree': 0.8,
     'learning_rate': 0.1,
-    'max_depth': 10,
+    'max_depth': 6,
     'n_estimators': 200,
     'subsample': 0.8,
     'random_state': 42,

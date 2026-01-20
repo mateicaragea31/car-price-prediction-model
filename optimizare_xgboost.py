@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import r2_score
 from xgboost import XGBRegressor
 
 # Încarcă datele preprocesate
@@ -20,13 +20,13 @@ param_grid = {
 }
 
 xgb = XGBRegressor(random_state=42, n_jobs=-1, verbosity=0)
-gs = GridSearchCV(xgb, param_grid, cv=3, scoring='neg_mean_absolute_error', verbose=2)
+gs = GridSearchCV(xgb, param_grid, cv=3, scoring='r2', verbose=2)
 gs.fit(X_train, y_train)
 
 print(f'Best params: {gs.best_params_}')
-print(f'Best MAE (cv): {-gs.best_score_:.2f}')
+print(f'Best R2 (cv): {gs.best_score_:.4f}')
 
 # Evaluează pe setul de validare
 val_preds = gs.predict(X_val)
-mae_val = mean_absolute_error(y_val, val_preds)
-print(f'MAE pe setul de validare cu model optimizat: {mae_val:.2f}')
+r2_val = r2_score(y_val, val_preds)
+print(f'R2 pe setul de validare cu model optimizat: {r2_val:.4f}')
